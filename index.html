@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiosko Retro-Androide // VentaniYA 1001 // ORDEN DE PUBLICIDAD</title>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --panel-bg: #121826;
+            --neon-green: #00ffcc;
+            --neon-amber: #ffb703;
+            --text-main: #e0fbfc;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+            margin-bottom: 5px;
+        }
+        .marca-sub {
+            color: var(--neon-amber);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        .kiosko-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--panel-bg);
+            border: 2px solid var(--neon-green);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+        }
+        .upload-box {
+            border: 2px dashed var(--neon-amber);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: rgba(255, 183, 3, 0.05);
+            text-align: left;
+        }
+        .form-grupo {
+            margin-bottom: 15px;
+        }
+        .form-grupo label {
+            display: block;
+            color: var(--neon-amber);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .form-grupo input, .form-grupo select {
+            width: 100%;
+            padding: 10px;
+            background: #0b0f19;
+            border: 1px solid var(--neon-green);
+            color: var(--text-main);
+            font-family: inherit;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .botones-maquina {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        button {
+            background: transparent;
+            border: 2px solid;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .btn-publicidad {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+        .btn-publicidad:hover {
+            background: var(--neon-green);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+        .btn-descarga {
+            border-color: #ff3366;
+            color: #ff3366;
+            display: none;
+            margin: 20px auto 0 auto;
+        }
+        .btn-descarga:hover {
+            background: #ff3366;
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px #ff3366;
+        }
+        canvas {
+            max-width: 100%;
+            margin-top: 15px;
+            border: 2px solid #333;
+            display: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kiosko-container">
+        <h1>COSMIC-SAT // BANCO DE TIEMPO</h1>
+        <div class="marca-sub">[ VENTANIYA 1001 // CONTRATO DE ADJUDICACION PUBLICITARIA ]</div>
+        <p>Cargá la pieza gráfica, completá los datos del contrato y emití la Orden Oficial.</p>
+
+        <div class="upload-box">
+            <div class="form-grupo">
+                <label for="subirFoto"><strong>1. Pieza Gráfica (Imagen Base):</strong></label>
+                <input type="file" id="subirFoto" accept="image/*">
+            </div>
+            <div class="form-grupo">
+                <label for="nombreCliente"><strong>2. Anunciante / Marca:</strong></label>
+                <input type="text" id="nombreCliente" placeholder="Ej: Comandante General / Taller Estelar">
+            </div>
+            <div class="form-grupo">
+                <label for="plazoContrato"><strong>3. Plazo de Adjudicación (Banco de Tiempo):</strong></label>
+                <select id="plazoContrato">
+                    <option value="1 Semestre">1 Semestre [Ciclo Corto Orbital]</option>
+                    <option value="1 Año">1 Año [Ciclo Estándar Cósmico]</option>
+                    <option value="2 Años">2 Años [Pacto Pleno de Colección]</option>
+                </select>
+            </div>
+            <div class="form-grupo">
+                <label for="pagoMomento"><strong>4. Importe Abonado en el Momento:</strong></label>
+                <input type="text" id="pagoMomento" placeholder="Ej: $50.000 / 50 Créditos">
+            </div>
+            <div class="form-grupo">
+                <label for="pagoPendiente"><strong>5. Saldo Pendiente / Deuda:</strong></label>
+                <input type="text" id="pagoPendiente" placeholder="Ej: $25.000 / A liquidar en 30 días">
+            </div>
+        </div>
+
+        <div class="botones-maquina">
+            <button class="btn-publicidad" onclick="generarOrdenPublicidad()">[ 📋 EMITIR ORDEN MULTILÍNEA ]</button>
+        </div>
+
+        <div>
+            <canvas id="lienzoKiosko"></canvas>
+        </div>
+
+        <div>
+            <button id="btnDescargar" class="btn-descarga" onclick="descargarImagen()">[ 💾 DESCARGAR CONTRATO CERTIFICADO ]</button>
+        </div>
+    </div>
+
+    <script>
+        const inputFoto = document.getElementById('subirFoto');
+        const canvas = document.getElementById('lienzoKiosko');
+        const ctx = canvas.getContext('2d');
+        const btnDescargar = document.getElementById('btnDescargar');
+        let imagenCargada = new Image();
+        let archivoTamanioBytes = 0;
+
+        inputFoto.addEventListener('change', function(e) {
+            const archivo = e.target.files[0];
+            if (archivo) {
+                archivoTamanioBytes = archivo.size;
+                const lector = new FileReader();
+                lector.onload = function(evento) {
+                    imagenCargada.src = evento.target.result;
+                    imagenCargada.onload = function() {
+                        canvas.width = imagenCargada.naturalWidth;
+                        canvas.height = imagenCargada.naturalHeight;
+                        ctx.drawImage(imagenCargada, 0, 0);
+                        canvas.style.display = 'block';
+                        btnDescargar.style.display = 'none';
+                    }
+                }
+                lector.readAsDataURL(archivo);
+            }
+        });
+
+        function generarHashGigante() {
+            const chars = "ABCDEF0123456789";
+            let hash = "0x";
+            for(let i=0; i<32; i++) {
+                hash += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return hash + "-PUBLIC-SAT";
+        }
+
+        function generarOrdenPublicidad() {
+            if (!imagenCargada.src) {
+                alert("¡Atención Comandante! Primero cargue una imagen para el aviso.");
+                return;
+            }
+
+            const cliente = document.getElementById('nombreCliente').value || "ANUNCIANTE GENERAL";
+            const plazo = document.getElementById('plazoContrato').value;
+            const abonado = document.getElementById('pagoMomento').value || "$0";
+            const pendiente = document.getElementById('pagoPendiente').value || "$0";
+
+            // Redibujamos la foto original limpia
+            ctx.drawImage(imagenCargada, 0, 0);
+
+            const ahora = new Date();
+            const fechaStr = ahora.toISOString().split('T')[0];
+            const horaStr = ahora.toTimeString().split(' ')[0] + "." + String(ahora.getMilliseconds()).padStart(3, '0');
+            const hashInmutable = generarHashGigante();
+            
+            // Tamaño adaptativo de fuente
+            const fontSize = Math.max(14, Math.floor(canvas.width * 0.020));
+            const lineHeight = fontSize * 1.6;
+            ctx.font = `bold ${fontSize}px 'Courier New', monospace`;
+
+            // Marco exterior de contrato oficial
+            ctx.strokeStyle = '#00ffcc';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+            // Franja superior: Cabecera Cosmic-Sat & Banco de Tiempo
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
+            ctx.fillRect(30, 30, canvas.width - 60, 60);
+            ctx.fillStyle = '#00ffcc';
+            ctx.fillText(">> COSMIC-SAT // BANCO DE TIEMPO // VENTANIYA 1001", 50, 70);
+
+            // Franja inferior dinámica (Calculamos la altura según la cantidad de líneas que bajamos)
+            const lineasTexto = [
+                `ORDEN DE PUBLICIDAD: CONTRATO OFICIAL`,
+                `ANUNCIANTE: ${cliente.toUpperCase()} // PLAZO: ${plazo}`,
+                `ABONADO EN EL MOMENTO: ${abonado.toUpperCase()}`,
+                `SALDO PENDIENTE / DEUDA: ${pendiente.toUpperCase()}`,
+                `EMISION: ${fechaStr} [${horaStr}] // GEO: -34.9214°S -57.9545°W`,
+                `PAYLOAD: ${archivoTamanioBytes} BYTES // HASH: ${hashInmutable}`
+            ];
+
+            const paddingVertical = 25;
+            const altoBloqueInferior = (lineasTexto.length * lineHeight) + (paddingVertical * 2);
+            const posYInicio = canvas.height - altoBloqueInferior - 20;
+
+            // Dibujar fondo negro translúcido para todo el bloque inferior
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.92)';
+            ctx.fillRect(30, posYInicio, canvas.width - 60, altoBloqueInferior);
+
+            // Imprimir línea por línea hacia abajo
+            let currentY = posYInicio + paddingVertical + fontSize;
+            lineasTexto.forEach((textoLinea, index) => {
+                // Color destacado para los montos y títulos
+                if (index === 0) ctx.fillStyle = '#ffb703';
+                else if (index === 2 || index === 3) ctx.fillStyle = '#ff3366';
+                else ctx.fillStyle = '#00ffcc';
+
+                ctx.fillText(textoLinea, 50, currentY);
+                currentY += lineHeight;
+            });
+
+            // Sello lateral derecho de adjudicación
+            const stampW = 200;
+            const stampH = 140;
+            const stampX = canvas.width - stampW - 50;
+            const stampY = 110;
+
+            ctx.fillStyle = '#121826';
+            ctx.fillRect(stampX, stampY, stampW, stampH);
+            ctx.strokeStyle = '#ffb703';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(stampX, stampY, stampW, stampH);
+
+            ctx.fillStyle = '#ffb703';
+            ctx.font = `bold 13px 'Courier New', monospace`;
+            ctx.fillText("ADJUDICACION", stampX + 35, stampY + 25);
+            ctx.fillStyle = '#00ffcc';
+            ctx.font = `bold 18px 'Courier New', monospace`;
+            ctx.fillText("BANCO TIEMPO", stampX + 25, stampY + 55);
+            
+            ctx.fillStyle = '#fff';
+            ctx.font = `bold 12px 'Courier New', monospace`;
+            ctx.fillText(`PLAZO:`, stampX + 15, stampY + 85);
+            ctx.fillStyle = '#ff3366';
+            ctx.fillText(`${plazo.toUpperCase()}`, stampX + 15, stampY + 110);
+
+            btnDescargar.style.display = 'block';
+        }
+
+        function descargarImagen() {
+            const enlace = document.createElement('a');
+            enlace.download = 'orden-publicidad-multilinea.png';
+            enlace.href = canvas.toDataURL('image/png');
+            enlace.click();
+        }
+    </script>
+</body>
+</html>
